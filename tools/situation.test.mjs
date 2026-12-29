@@ -470,3 +470,19 @@ test("an office and the same office with its state are one body, and two states'
   // "Act" in a title is not the ACT.
   assert.equal(names(["Fair Trading Act Office"], ["Fair Trading Office"]).length, 2);
 });
+
+test("accounting software named under payments is filed under software", async () => {
+  const { readAnswer, refile } = await import("../api/_lib/situation.js");
+  const said = { needs: [{ kind: "payments", what: "Freight invoices", who: ["National Transport Insurance", "Xero"], behind: "", if_lost: "" }] };
+  const r = readAnswer({ choices: [{ message: { content: JSON.stringify(said) } }] });
+  const pay = r.needs.find((x) => x.kind === "payments");
+  const soft = r.needs.find((x) => x.kind === "software");
+  assert.deepEqual(pay.who, ["National Transport Insurance"]);
+  assert.deepEqual(soft.who, ["Xero"]);
+  // A software row the model already gave keeps its own names first.
+  const both = refile([{ kind: "payments", what: "p", who: ["Square", "QuickBooks"] }, { kind: "software", what: "s", who: ["Shopify"] }]);
+  assert.deepEqual(both.find((x) => x.kind === "payments").who, ["Square"]);
+  assert.deepEqual(both.find((x) => x.kind === "software").who, ["Shopify", "QuickBooks"]);
+  // Payment firms stay where they are.
+  assert.deepEqual(refile([{ kind: "payments", what: "p", who: ["Tyro", "Commonwealth Bank"] }])[0].who, ["Tyro", "Commonwealth Bank"]);
+});

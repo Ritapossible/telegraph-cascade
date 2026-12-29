@@ -94,6 +94,7 @@ Base: commit `f9cbbf0` (25 December 2026). Each change is its own commit after i
 | `api/_lib/situation.js`, `public/app.js` | An office named with and without its state is one body, and two states' offices stay two. The folded list is now "Other names, suggested by one AI and not checked". |
 | `api/_lib/saved-answers.js`, `api/_lib/situation.js` | A saved answer is kept under the version of the question asked and of the answer's form, so an older one is not shown again. |
 | `api/_lib/records.js`, `public/steps.js` | Woolworths' earlier breach says it included Everyday Rewards members, with the Guardian's report as a source. Both from onchaindc (#24). |
+| `api/_lib/situation.js`, `tools/situation.test.mjs` | Accounting software (Xero, MYOB, QuickBooks and similar) named under payments is filed under software: it keeps the books, it does not move the money. A truck driver's "payments" had listed an insurer beside Xero and MYOB. Payment firms and insurers stay where they are (AdversarialEval, testing My situation) |
 
 ## New files
 
