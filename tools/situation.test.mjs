@@ -483,6 +483,11 @@ test("accounting software named under payments is filed under software", async (
   const both = refile([{ kind: "payments", what: "p", who: ["Square", "QuickBooks"] }, { kind: "software", what: "s", who: ["Shopify"] }]);
   assert.deepEqual(both.find((x) => x.kind === "payments").who, ["Square"]);
   assert.deepEqual(both.find((x) => x.kind === "software").who, ["Shopify", "QuickBooks"]);
+  // Sage Pay takes payments and a bare "Wave" is any word; only the accounting packages move.
+  const near = refile([{ kind: "payments", what: "p", who: ["Sage Pay", "Wave"] }, { kind: "software", what: "s", who: [] }]);
+  assert.deepEqual(near.find((x) => x.kind === "payments").who, ["Sage Pay", "Wave"]);
+  const exact = refile([{ kind: "payments", what: "p", who: ["Sage", "Wave Accounting"] }]);
+  assert.deepEqual(exact.find((x) => x.kind === "software").who, ["Sage", "Wave Accounting"]);
   // Payment firms stay where they are.
   assert.deepEqual(refile([{ kind: "payments", what: "p", who: ["Tyro", "Commonwealth Bank"] }])[0].who, ["Tyro", "Commonwealth Bank"]);
 });

@@ -108,7 +108,9 @@ const TOPIC = /^(supplier|power|payment|transport|delivery|sales|selling)s?( (or
 
 // Accounting software keeps the books; it does not move the money. The models file it under payments because an invoice is
 // sent from it, which put Xero and MYOB beside an insurer as a truck driver's "payments". Those names go under software.
-export const BOOKS = /^(xero|myob|quickbooks|intuit quickbooks|reckon|sage|freshbooks|wave|zoho books)\b/i;
+// "Sage" alone is the accounting package, but Sage Pay is a payment firm; "Wave" counts only as Wave Accounting or Wave
+// Financial, since the word alone could be anything.
+export const BOOKS = /^(xero|myob|quickbooks|intuit quickbooks|reckon( one)?|sage( accounting| business cloud| 50| intacct)?|freshbooks|wave (accounting|financial)|waveapps|zoho books)$/i;
 /** Moves accounting software named under payments into the software row, making that row when the answer had none. */
 export function refile(needs) {
   const pay = needs.find((x) => x.kind === "payments");
